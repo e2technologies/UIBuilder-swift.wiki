@@ -105,18 +105,18 @@ parent.addSubview(view3)
 // Setup view1
 view1.width(50).build()
 parent.constrainTopLeft(view1, innerSpacing: 10)
-parent.constrain.aboveCenter(view1, topSpacing: 5)
+parent.constrain.aboveCenter(view1, topSpacing: 5).build()
 
 // Setup view2
 view2.width(50).build()
-parent.constrainBottomLeft(view1, innerSpacing: 10)
-parent.constrain.belowCenter(view1, bottomSpacing: 5)
+parent.constrainBottomLeft(view2, innerSpacing: 10)
+parent.constrain.belowCenter(view2, bottomSpacing: 5).build()
 
 // Setup view3
-parent.constrain.leftRight(leftView: view1, rightView: view3, betweenSpacing: 10)
-parent.constrain.topEdges(view3, innerSpacing: 10)
-parent.constrain.rightEdges(view3, innerSpacing: 10)
-parent.constrain.bottomEdges(view3, innerSpacing: 10)
+parent.constrain.leftRight(leftView: view1, rightView: view3, betweenSpacing: 10).build()
+parent.constrain.topEdges(view3, innerSpacing: 10).build()
+parent.constrain.rightEdges(view3, innerSpacing: 10).build()
+parent.constrain.bottomEdges(view3, innerSpacing: 10).build()
 ```
 
 ## Constraint Helpers
@@ -137,6 +137,10 @@ The constraint class defines the following helpers
  - belowCenter - Locks the views top side to the vertical center of the parent
  - leftRight - Locks the right side of the left view to the left side of the right view (side by side)
  - topBottom - Locks the bottom of the top view to the top of the bottom view (above/below)
+
+Note that allot of the helpers define an optional input called *useMargin*
+that defaults to "true".  When this is set, the view will use the parents
+margin to set the constraint rather than the actual edge.
 
 ## UIView Helpers
 

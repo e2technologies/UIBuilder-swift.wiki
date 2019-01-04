@@ -121,7 +121,7 @@ The constraint class defines the following methods to build the constraint
  - relation - sets the relation for the constraint (default: .equal)
  - multiplier - sets the multiplier for the constraint (default: 1)
  - constant - sets the constant for the constraint (default: 0)
- - translate - sets if the builder should allow translations (default: false, see "allowTranslate" below)
+ - translate - sets if the builder should allow translations(default: false, see "allowTranslate" below)
 
 ## Constraint Helpers
 
@@ -158,7 +158,7 @@ UIView is extended to provide the following methods
  - constrainBottomRight - Set the view to be the top/right side
  - constrainInside - Constrains to the inside of the view
  
-## useMargin
+### useMargin
 
 Methods that apply constraints to edges provide an optional parameter named
 *useMargin* that when set, the constraint will be applied to the parents margin
@@ -167,7 +167,7 @@ rather than the actual edge.
 This default value for this is "true" meaning when omitted, the calls will
 default to applying the constraint to the margined edge
 
-## allowTranslate
+### allowTranslate
 
 UIView methods that apply constraints to edges provide an optional parameter named
 "allowTranslate" that when set, the library will skip clearing the

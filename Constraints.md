@@ -14,17 +14,9 @@ child.constrain.attribute(.width).constant(50).build()
 child.constrain.attribute(.height).constant(50).build()
 
 // ... Located in the top left corner "10px" from the edges
-parent.constrain.attribute(.left).to(child).attribute(.left).constant(-10).build()
-parent.constrain.attribute(.top).to(child).attribute(.top).constant(-10).build()
+parent.constrain.from(child).attribute(.left).to(parent).attribute(.left).constant(10).build()
+parent.constrain.from(child).attribute(.top).to(parent).attribute(.top).constant(10).build()
 ```
-
-A few important things to note
-
- - **height** and **width** constraints are applied to the view whose
-   height and width are being specified, *child* in this example
- - The spacing is "-10" in this case due to the order in which the constraint
-   was written.  The formula is ```parent = multiplier*child + constant``` so
-   in this example, we need to negate the constant
 
 The class provides some helper methods to simplify this.  Using these, the 
 above example can be re-written as follows
@@ -119,9 +111,21 @@ parent.constrain.rightEdges(view3, innerSpacing: 10).build()
 parent.constrain.bottomEdges(view3, innerSpacing: 10).build()
 ```
 
+## Constraint Methods
+
+The constraint class defines the following methods to build the constraint
+
+ - from - sets the "item" for the constraint (default: the parent view)
+ - to - sets the "toItem" for the constraint
+ - attribute - sets the attribute for the last "item" or "toItem" that was set in the build chain
+ - relation - sets the relation for the constraint (default: .equal)
+ - multiplier - sets the multiplier for the constraint (default: 1)
+ - constant - sets the constant for the constraint (default: 0)
+ - translate - sets if the builder should allow translations (default: false, see "allowTranslate" below)
+
 ## Constraint Helpers
 
-The constraint class defines the following helpers
+The constraint class defines the following helpers that are built on top of the above methods
 
  - width - Creates a width constraint
  - height - Creates a height constraint
@@ -137,10 +141,6 @@ The constraint class defines the following helpers
  - belowCenter - Locks the views top side to the vertical center of the parent
  - leftRight - Locks the right side of the left view to the left side of the right view (side by side)
  - topBottom - Locks the bottom of the top view to the top of the bottom view (above/below)
-
-Note that allot of the helpers define an optional input called *useMargin*
-that defaults to "true".  When this is set, the view will use the parents
-margin to set the constraint rather than the actual edge.
 
 ## UIView Helpers
 
@@ -158,6 +158,30 @@ UIView is extended to provide the following methods
  - constrainBottomRight - Set the view to be the top/right side
  - constrainInside - Constrains to the inside of the view
  
+## useMargin
+
+Methods that apply constraints to edges provide an optional parameter named
+*useMargin* that when set, the constraint will be applied to the parents margin
+rather than the actual edge.
+
+This default value for this is "true" meaning when omitted, the calls will
+default to applying the constraint to the margined edge
+
+## allowTranslate
+
+UIView methods that apply constraints to edges provide an optional parameter named
+"allowTranslate" that when set, the library will skip clearing the
+"translatesAutoresizingMaskIntoConstraints" flag of the views involved in the constraint.
+This is necessary when applying constraints to some standard iOS objects such as
+the "contentView" of a UITableViewCell.
+
+The default value for this is "false" meaning when omitted, the constraint
+builder will default to clearing the "translatesAutoresizingMaskIntoConstraints" flag
+for all views involved in the creation of the constraint.
+
+Note that the constraint builder also has a helper called "translate()" that will
+set "allowTranslate" to true.
+
 ## Further Reading
 
 See the [source code](https://github.com/e2technologies/UIBuilder-swift/blob/master/UIBuilder/Classes/UIBuilderConstraint.swift) 
